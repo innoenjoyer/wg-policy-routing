@@ -1,0 +1,8 @@
+destroy table inet nat
+
+table inet nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "eth0" ip saddr { 10.10.10.0/24, 10.10.20.0/24 } masquerade
+    }
+}

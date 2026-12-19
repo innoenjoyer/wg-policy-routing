@@ -1,0 +1,13 @@
+[Unit]
+Description=Lab network around the WireGuard gateway
+Wants=wg-lab-web.service
+Before=wg-policy.service wg-quick@wg0.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/wg-policy/lab/lab.sh up
+ExecStop=/opt/wg-policy/lab/lab.sh down
+
+[Install]
+WantedBy=multi-user.target

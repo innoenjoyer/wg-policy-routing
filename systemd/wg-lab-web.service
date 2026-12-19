@@ -1,0 +1,10 @@
+[Unit]
+Description=Source IP echo server in the isp namespace
+BindsTo=wg-lab.service
+After=wg-lab.service
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/wg-policy/lab/server.py
+NetworkNamespacePath=/run/netns/isp
+DynamicUser=yes
+Restart=on-failure
