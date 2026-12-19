@@ -1,0 +1,16 @@
+[Unit]
+Description=Policy routing and kill-switch for wg0
+After=network-online.target wg-lab.service
+Before=wg-quick@wg0.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/wg-policy/gateway/wg-policy.sh up
+ExecStop=/opt/wg-policy/gateway/wg-policy.sh down
+CapabilityBoundingSet=CAP_NET_ADMIN
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
